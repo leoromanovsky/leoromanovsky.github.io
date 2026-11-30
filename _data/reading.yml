@@ -1,0 +1,8 @@
+# Books, papers and posts shown in the READING storefront of the 3D homepage (/lab/world/).
+# Newest first. Fields: title, author, url (optional), note (optional, one short line).
+# Example:
+# - title: Designing Data-Intensive Applications
+#   author: Martin Kleppmann
+#   url: https://dataintensive.net/
+#   note: One line on why it is worth reading.
+[]

@@ -64,7 +64,12 @@
   canvas#world.glitch { transform: translateX(3px); filter: hue-rotate(60deg) saturate(1.6); }
   #mem { left: 16px; bottom: 16px; font-size: .75rem; letter-spacing: .12em; color: var(--ink-2); }
   #mem .d { color: var(--cyan); letter-spacing: .3em; font-size: .95rem; }
-  #hint { right: 16px; bottom: 16px; font-size: .7rem; color: var(--ink-2); opacity: .7; text-align: right; line-height: 1.7; }
+  #legend { right: 16px; bottom: 16px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; pointer-events: auto; }
+  #legend button { font-size: .7rem; letter-spacing: .08em; padding: .3em .6em; border-color: rgba(232,228,220,.18); background: rgba(7,9,13,.55); color: var(--ink-2); text-align: right; }
+  #legend button b { color: var(--amber); font-weight: 500; margin-right: .5em; }
+  #legend .keys { font-size: .66rem; color: var(--ink-2); opacity: .7; margin-top: 4px; text-align: right; }
+  #fade { position: fixed; inset: 0; z-index: 12; background: #000; opacity: 0; pointer-events: none; transition: opacity .18s; }
+  #fade.on { opacity: 1; }
   #act { left: 50%; top: 58%; transform: translateX(-50%); font-size: .8rem; letter-spacing: .15em; color: var(--amber);
     border: 1px solid rgba(255,166,61,.5); padding: .4em .8em; background: rgba(5,7,12,.6); opacity: 0; transition: opacity .2s; white-space: nowrap; }
   #act.on { opacity: 1; }
@@ -82,7 +87,17 @@
   @keyframes open { from { clip-path: inset(50% 0 50% 0); } to { clip-path: inset(0 0 0 0); } }
   #panel .k { font-size: .7rem; letter-spacing: .2em; color: var(--magenta); text-transform: uppercase; }
   #panel h2 { font-weight: 500; font-size: 1.15rem; letter-spacing: .08em; margin: .45em 0 .7em; color: var(--ink); }
-  #panel .b { font-size: .88rem; line-height: 1.7; color: #b5cde0; min-height: 4.5em; white-space: pre-line; }
+  #panel .b { font-size: .88rem; line-height: 1.65; color: #d6d2ca; max-height: min(60vh, 32rem); overflow-y: auto; }
+  #panel .b p { margin: 0 0 .9em; }
+  #panel .b h3 { font-size: .8rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--amber); margin: 1.2em 0 .4em; }
+  #panel .b h3:first-child { margin-top: 0; }
+  #panel .b .list { list-style: none; padding: 0; margin: 0; }
+  #panel .b .list li { padding: .7em 0; border-top: 1px solid rgba(232,228,220,.1); }
+  #panel .b .list li:first-child { border-top: 0; padding-top: 0; }
+  #panel .b .list p { margin: .3em 0 0; color: var(--ink-2); }
+  #panel .b .meta { display: block; font-size: .72rem; color: var(--ink-2); margin-top: .15em; }
+  #panel .b .links { list-style: none; padding: 0; display: flex; gap: 1em; flex-wrap: wrap; }
+  #panel .b a:focus-visible { outline: 1px solid var(--amber); outline-offset: 2px; }
   #panel .b a { color: var(--amber); }
   #panel .more { margin-top: 1rem; font-size: .72rem; color: var(--ink-2); }
   #panel .more a { color: var(--ink-2); }
@@ -100,7 +115,7 @@
   #touch button { width: 64px; height: 64px; border-radius: 50%; background: rgba(5,7,12,.55); font-size: .7rem; letter-spacing: .1em; }
   body.touch.playing #touch { display: flex; }
   body.touch [data-close] { font-size: .85rem !important; padding: .8em 1.6em !important; }
-  body.touch #hint { display: none; }
+  body.touch #legend .keys { display: none; }
 
   /* ---------- jack out ---------- */
   #jackout { position: fixed; inset: 0; z-index: 30; pointer-events: none; display: none; background: #000; }
@@ -115,7 +130,7 @@
   }
 
   @media (max-width: 600px) {
-    #hint { display: none; }
+    #legend .keys { display: none; }
     #loc .name { font-size: .85rem; letter-spacing: .16em; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -131,11 +146,11 @@
   <div>
     <div class="jp">01 ▸ 02 ▸ 03 ▸ ∞</div>
     <h1>HEAD IN THE CLOUD</h1>
-    <p>An explorable résumé. Each level of this city is one stage of my career: Strava, Uber, then Eppo and Datadog. Recover all three memories to reach the roof.</p>
+    <p>An explorable résumé. Each storefront on this street is a section of the site: work, writing, reading, projects and about. The lift at the end goes to the roof.</p>
     <button class="enter" id="enter" disabled>loading…</button><br>
     <a class="text-link" href="/" id="splash-text">or read the text version →</a>
     <div class="keys" id="keys">
-      <kbd>WASD</kbd> move · <kbd>space</kbd> throw your tracer · <kbd>shift</kbd> dash · <kbd>E</kbd> interact · <kbd>M</kbd> sound · <kbd>esc</kbd> text mode
+      <kbd>W</kbd><kbd>S</kbd> walk · <kbd>A</kbd><kbd>D</kbd> turn · <kbd>1</kbd>–<kbd>6</kbd> jump to a place · <kbd>E</kbd> enter · <kbd>space</kbd> throw · <kbd>shift</kbd> dash · <kbd>M</kbd> sound · <kbd>esc</kbd> text mode
     </div>
   </div>
 </div>
@@ -149,9 +164,18 @@
   <div id="toast"></div>
   <div id="act"></div>
   <div id="mem"><span class="d"></span><br><span class="l">memories</span></div>
-  <div id="hint">WASD move · space throw · shift dash · E interact</div>
+  <nav id="legend" aria-label="Jump to a place">
+    <button type="button" data-go="work"><b>1</b>work</button>
+    <button type="button" data-go="writing"><b>2</b>writing</button>
+    <button type="button" data-go="reading"><b>3</b>reading</button>
+    <button type="button" data-go="projects"><b>4</b>projects</button>
+    <button type="button" data-go="about"><b>5</b>about</button>
+    <button type="button" data-go="roof"><b>6</b>roof</button>
+    <div class="keys">W/S walk · A/D turn · E enter · space throw</div>
+  </nav>
 </div>
 <div id="flash"></div>
+<div id="fade"></div>
 
 <div id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-h">
   <div class="k"></div>
