@@ -33,3 +33,4 @@ exclude:
   - Gemfile.lock
   - .ruby-version
   - vendor/
+  - lab/world/NOTES.md
