@@ -33,3 +33,39 @@ WebAudio-synthesized sound (drone, rain, wind, every SFX). `?at=start|arena|yard
 
 ## Copy
 Memory text is placeholder written from the About page. Edit `MEMORIES` in `world.js`.
+
+## Iteration log
+
+### v1 → v2: three visitor play-tests
+Three simulated visitors played v1 in headless Chromium: a hiring manager on a laptop, a creative technologist trying
+to break things, and a non-technical friend on a phone.
+
+| | Hiring manager | Creative technologist | Phone visitor |
+|---|---|---|---|
+| Fun | 6/10 | 6.5/10 | 5/10 (7 if walking worked) |
+| Vibe | dark, lovely | 8/10: "the head's slanted eye glows are genuinely eerie" | 8/10 |
+| Best moment | the career climbing in levels | the ring ricochet; the lift up through the clouds | the oracle prompt ideas |
+
+What changed in v2:
+- **Snags on the main route.** A sparring post sat on the center lane and the experiment tree had a collider, and tap-to-walk
+  got stuck "walking" in place. The arena moved off the path, the tree no longer collides, `tryMove` reports real progress,
+  and tap-to-walk steers around small obstacles.
+- **Duel.** It's opt-in now (`[E] challenge the echo`), and light walls rise from the ring when it starts. You can parry its rings
+  with yours. It telegraphs its throws, leads its aim once hurt, and banks rings off the wall when it's losing. Each throw now
+  scores at most one hit (a return pass used to hit 3–6 times). "DEREZZED" became "SIGNAL LOST": the Tron nod was too blatant.
+- **Oracle.** It read as "a seeded screensaver". It now *listens*: it combines a body plan with features (wings, eyes, ears, wheels,
+  rain, fire, flags, crown, moons, beacon), understands colors, sizes and emoji, and **says back what it heard**. New builds
+  appear on a stage in front of the head instead of behind the camera. The seed examples persist.
+- **Flags** only roll forward, because ricochets used to flip them back off. Each district shows a one-time hint.
+- **Era continuity.** Glowing pulses climb each ramp and change color from one era to the next (orange → cyan → magenta),
+  and a `01 ▸ 02 ▸ 03 ▸ ∞` strip sits in the HUD.
+- **Escape.** Esc asks before leaving; the on-screen button still jumps straight to text mode.
+- **Phone.** The HUD no longer overlaps in portrait, the splash shows touch hints, buttons are thumb-sized, and the field of view is wider on tall screens.
+- **Recruiters.** Every memory panel links to the plain About page, GitHub and text mode.
+
+Still open:
+- **Recruiters want years and concrete impact** in each memory. Leo needs to supply these; I didn't want to invent them.
+- The oracle is still a keyword grammar. The next step up is a real model behind a tiny proxy (Cloudflare Worker)
+  that returns a JSON "construct spec" composed from the same parts.
+- Integrate with `/`: serve the text homepage as the HTML (for SEO and no-JS visitors) and mount the world over it,
+  with Esc hiding the canvas instead of navigating away. Remember the visitor's choice.

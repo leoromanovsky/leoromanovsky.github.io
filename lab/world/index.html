@@ -53,6 +53,9 @@
   #hud > * { position: absolute; }
   #loc { left: 16px; top: 16px; transition: opacity .8s; }
   #loc .name { font-size: clamp(.95rem, 2.4vw, 1.25rem); letter-spacing: .28em; color: var(--ink); text-shadow: 0 0 12px rgba(63,240,255,.5); }
+  #loc { max-width: calc(100vw - 250px); }
+  #loc .lvl { font-size: .7rem; color: var(--ink-2); margin-top: .5em; letter-spacing: .15em; opacity: .7; }
+  #loc .lvl b { color: var(--cyan); font-weight: 500; opacity: 1; }
   #loc .sub { font-size: .72rem; color: var(--ink-2); margin-top: .35em; letter-spacing: .08em; }
   #tr { right: 16px; top: 16px; display: flex; gap: 8px; pointer-events: auto; }
   #tr a, #tr button { font-size: .72rem; letter-spacing: .1em; text-decoration: none; border: 1px solid rgba(207,232,255,.25); padding: .45em .7em; color: var(--ink-2); background: rgba(5,7,12,.5); }
@@ -60,11 +63,11 @@
   #mem { left: 16px; bottom: 16px; font-size: .75rem; letter-spacing: .12em; color: var(--ink-2); }
   #mem .d { color: var(--cyan); letter-spacing: .3em; font-size: .95rem; }
   #hint { right: 16px; bottom: 16px; font-size: .7rem; color: var(--ink-2); opacity: .7; text-align: right; line-height: 1.7; }
-  #act { left: 50%; bottom: 22%; transform: translateX(-50%); font-size: .8rem; letter-spacing: .15em; color: var(--amber);
+  #act { left: 50%; top: 58%; transform: translateX(-50%); font-size: .8rem; letter-spacing: .15em; color: var(--amber);
     border: 1px solid rgba(255,166,61,.5); padding: .4em .8em; background: rgba(5,7,12,.6); opacity: 0; transition: opacity .2s; white-space: nowrap; }
   #act.on { opacity: 1; }
   #toast { left: 50%; top: 18%; transform: translateX(-50%); font-size: .85rem; letter-spacing: .14em; color: var(--ink); text-align: center;
-    text-shadow: 0 0 10px rgba(255,61,127,.7); opacity: 0; transition: opacity .4s; max-width: calc(100vw - 32px); }
+    text-shadow: 0 0 10px rgba(255,61,127,.7); white-space: pre-line; line-height: 1.7; opacity: 0; transition: opacity .4s; max-width: calc(100vw - 32px); }
   #toast.on { opacity: 1; }
   #integrity { left: 50%; top: 16px; transform: translateX(-50%); font-size: .75rem; letter-spacing: .2em; color: var(--magenta); display: none; }
   #flash { position: fixed; inset: 0; z-index: 9; pointer-events: none; background: var(--magenta); opacity: 0; mix-blend-mode: screen; }
@@ -79,6 +82,8 @@
   #panel h2 { font-weight: 500; font-size: 1.15rem; letter-spacing: .08em; margin: .45em 0 .7em; color: var(--ink); }
   #panel .b { font-size: .88rem; line-height: 1.7; color: #b5cde0; min-height: 4.5em; white-space: pre-line; }
   #panel .b a { color: var(--amber); }
+  #panel .more { margin-top: 1rem; font-size: .72rem; color: var(--ink-2); }
+  #panel .more a { color: var(--ink-2); }
   #panel .x, #oracle .x { margin-top: 1rem; font-size: .7rem; color: var(--ink-2); text-align: right; }
   #panel .x button, #oracle .x button { font-size: .7rem; padding: .3em .6em; }
   #oracle label { display: block; font-size: .72rem; letter-spacing: .2em; color: var(--magenta); text-transform: uppercase; margin-bottom: .8em; }
@@ -91,7 +96,8 @@
   /* ---------- touch controls ---------- */
   #touch { display: none; position: fixed; right: 16px; bottom: 64px; z-index: 11; gap: 10px; flex-direction: column; }
   #touch button { width: 64px; height: 64px; border-radius: 50%; background: rgba(5,7,12,.55); font-size: .7rem; letter-spacing: .1em; }
-  body.touch #touch { display: flex; }
+  body.touch.playing #touch { display: flex; }
+  body.touch [data-close] { font-size: .85rem !important; padding: .8em 1.6em !important; }
   body.touch #hint { display: none; }
 
   /* ---------- jack out ---------- */
@@ -108,7 +114,7 @@
 
   @media (max-width: 600px) {
     #hint { display: none; }
-    #loc .sub { max-width: 60vw; }
+    #loc .name { font-size: .85rem; letter-spacing: .16em; }
   }
   @media (prefers-reduced-motion: reduce) {
     #splash .enter { animation: none; }
@@ -133,7 +139,7 @@
 </div>
 
 <div id="hud" hidden>
-  <div id="loc"><div class="name"></div><div class="sub"></div></div>
+  <div id="loc"><div class="name"></div><div class="sub"></div><div class="lvl"></div></div>
   <div id="tr">
     <button id="mute" type="button" aria-label="Toggle sound">♪ on</button>
     <a id="jack" href="/">[esc] text mode</a>
@@ -150,6 +156,7 @@
   <div class="k"></div>
   <h2 id="panel-h"></h2>
   <div class="b"></div>
+  <div class="more">the plain version: <a href="/about/">about</a> · <a href="https://github.com/leoromanovsky" target="_blank" rel="noopener">github</a> · <a href="/">text mode</a></div>
   <div class="x"><button type="button" data-close>close [E]</button></div>
 </div>
 
