@@ -68,7 +68,7 @@ const cloudTex = canvasTex(128, 128, (g) => {
 });
 function textTex(lines, { color = '#3ff0ff', size = 56, weight = 500, glow = 22, vertical = false } = {}) {
   lines = Array.isArray(lines) ? lines : [lines];
-  const font = `${weight} ${size}px "IBM Plex Mono", "Hiragino Sans", "Noto Sans JP", monospace`;
+  const font = `${weight} ${size}px "IBM Plex Mono", monospace`;
   const m = document.createElement('canvas').getContext('2d'); m.font = font;
   const chars = vertical ? [...lines[0]] : null;
   const pad = glow + 8;
@@ -132,10 +132,10 @@ const SKY = { x: 0, z: -152, r: 21, y: 70 };
 const LIFT = { x: 0, z: -152 };
 const ARENA = { x: -14, z: 30, r: 7.5 };
 const DISTRICTS = [
-  { name: 'TRAILHEAD · 足跡', sub: 'level 01 — where the miles were kept' },
-  { name: 'AUTONOMY YARD · 自律', sub: 'level 02 — machines learning the road' },
-  { name: 'THE FORK · 分岐', sub: 'level 03 — every decision, an experiment' },
-  { name: 'HEAD IN THE CLOUD · 雲の上', sub: 'level ∞ — ask, and it is built' },
+  { name: 'TRAILHEAD', sub: 'level 01 — where the miles were kept' },
+  { name: 'AUTONOMY YARD', sub: 'level 02 — machines learning the road' },
+  { name: 'THE FORK', sub: 'level 03 — every decision, an experiment' },
+  { name: 'HEAD IN THE CLOUD', sub: 'level ∞ — ask, and it is built' },
 ];
 
 function groundAt(x, z, layer) {
@@ -187,9 +187,9 @@ function tower(cx, cz, w, d, baseY, h, { color = C.slab, opacity = 0.55, lit = 0
   if (collide) addBox(cx, cz, w, d);
   return m;
 }
-const SIGNS = ['雲', '記憶', 'OPEN', '電脳', 'ログ', '夜', 'NO SIGNAL', '24H', '自律', '分岐', 'ラーメン', 'DATA', '端末'];
+const SIGNS = ['OPEN', 'NO SIGNAL', '24H', 'DATA', 'LOGS', 'P99', '200 OK', 'ON CALL', 'CACHE', 'RETRY', 'KM 42', 'UPTIME', 'HOTEL', 'NIGHT SHIFT', 'PR #1'];
 function neonSign(x, y, z, faceX, text, color) {
-  const vertical = /[^\x00-\x7f]/.test(text) && text.length <= 4;
+  const vertical = text.length <= 5 && !/\s/.test(text);
   const s = textPlane(text, vertical ? text.length * 1.6 : 1.4, { color, vertical, size: 64 });
   s.position.set(x, y, z); s.rotation.y = faceX > 0 ? Math.PI / 2 : -Math.PI / 2; scene.add(s);
   if (Math.random() < 0.35) {
@@ -284,14 +284,14 @@ function buildSkyline() {
   bb.position.set(52, 34, -60); bb.rotation.y = -0.75; scene.add(bb);
   const bbFrame = edges(new THREE.PlaneGeometry(36.6, 18.6), C.magenta, 0.5); bb.add(bbFrame);
   const msgs = () => state.found < 3
-    ? [['記憶を探せ', 'FIND THE MEMORIES'], [`${state.found} / 3`, 'RECOVERED'], ['雲の上', 'THE CLOUD IS WAITING']]
-    : [['上へ', 'TAKE THE LIFT'], ['ASK', 'ANYTHING'], ['雲の上', 'HEAD IN THE CLOUD']];
+    ? [['FIND', 'THE MEMORIES'], [`${state.found} / 3`, 'RECOVERED'], ['ABOVE', 'THE CLOUD IS WAITING']]
+    : [['UP', 'TAKE THE LIFT'], ['ASK', 'ANYTHING'], ['∞', 'HEAD IN THE CLOUD']];
   let idx = 0, next = 0;
   animated.push((dt, t) => {
     if (t < next) return; next = t + 3.2;
     const [a, b] = msgs()[idx++ % 3]; const g = bbCanvas.getContext('2d');
     g.clearRect(0, 0, 512, 256); g.textAlign = 'center'; g.shadowBlur = 24;
-    g.shadowColor = g.fillStyle = '#ff3d7f'; g.font = '500 92px "IBM Plex Mono", "Noto Sans JP", sans-serif'; g.fillText(a, 256, 130);
+    g.shadowColor = g.fillStyle = '#ff3d7f'; g.font = '500 92px "IBM Plex Mono", monospace'; g.fillText(a, 256, 130);
     g.shadowColor = g.fillStyle = '#cfe8ff'; g.font = '500 30px "IBM Plex Mono", monospace'; g.fillText(b, 256, 205);
     bbTex.needsUpdate = true;
   });
@@ -387,7 +387,7 @@ function buildTrailhead() {
       animated.push((dt, t) => { const p = curve.getPointAt((t * sp + off) % 1); runner.position.set(p.x, y + 0.35, p.z); });
     }
   }
-  const sign = textSprite(['TRAILHEAD · 足跡'], 0.9, { color: '#ff6a2b' }); sign.position.set(0, 8, 46); scene.add(sign);
+  const sign = textSprite(['TRAILHEAD'], 0.9, { color: '#ff6a2b' }); sign.position.set(0, 8, 46); scene.add(sign);
   makeShard(1, 12, y, 18, C.orange, MEMORIES.strava);
   // sparring ring
   const ring = circleLine(ARENA.r, C.magenta, 0.55, 64); ring.position.set(ARENA.x, y + 0.04, ARENA.z); scene.add(ring);
@@ -398,7 +398,7 @@ function buildTrailhead() {
     const gl = glow(C.magenta, 1.6, 0.8); gl.position.set(px, y + 2.8, pz); scene.add(gl);
     addBox(px, pz, 0.4, 0.4);
   }
-  const lab = textSprite('SPARRING · 対戦', 0.8, { color: '#ff3d7f' }); lab.position.set(ARENA.x, y + 4.6, ARENA.z - ARENA.r - 0.6); scene.add(lab); echo.label = lab;
+  const lab = textSprite('SPARRING', 0.8, { color: '#ff3d7f' }); lab.position.set(ARENA.x, y + 4.6, ARENA.z - ARENA.r - 0.6); scene.add(lab); echo.label = lab;
 }
 
 const cars = [];
@@ -457,7 +457,7 @@ function buildYard() {
   const fpts = []; for (let i = 0; i < 24; i++) { const a = (i / 24) * 0.5 - 0.25; fpts.push(new THREE.Vector3(0, 0, 0), new THREE.Vector3(Math.sin(a) * 26, -9, Math.cos(a) * 26)); }
   fan.add(lineSegs(fpts, C.cyan, 0.08));
   animated.push((dt) => { fan.rotation.y += dt * 1.1; });
-  const sign = textSprite(['AUTONOMY YARD · 自律'], 0.9, { color: '#3ff0ff' }); sign.position.set(0, y + 8, -16); scene.add(sign);
+  const sign = textSprite(['AUTONOMY YARD'], 0.9, { color: '#3ff0ff' }); sign.position.set(0, y + 8, -16); scene.add(sign);
   makeShard(2, 0, y, cz, C.cyan, MEMORIES.uber);
 }
 
@@ -498,7 +498,7 @@ function buildFork() {
     addBox(fx, fz, 0.4, 0.4);
   }
   animated.push((dt, t) => { for (const f of flags) { f.cd -= dt; f.cloth.rotation.y = Math.sin(t * 2 + f.z) * 0.25; } });
-  const sign = textSprite(['THE FORK · 分岐'], 0.9, { color: '#ff3d7f' }); sign.position.set(0, y + 8, -98); scene.add(sign);
+  const sign = textSprite(['THE FORK'], 0.9, { color: '#ff3d7f' }); sign.position.set(0, y + 8, -98); scene.add(sign);
   makeShard(3, 6, y, -108, C.magenta, MEMORIES.eppo);
 }
 
@@ -515,7 +515,7 @@ function buildLift() {
   animated.push((dt, t) => {
     rings.forEach((r, i) => { const u = ((t * 0.12 + i / 6) % 1); r.position.y = 12 + u * (SKY.y - 12); r.material.opacity = 0.6 * Math.sin(u * Math.PI); r.material.color.copy(liftMat.color); });
   });
-  const sign = textSprite('LIFT · 上へ', 1, { color: '#cfe8ff' }); sign.position.set(LIFT.x, 16, LIFT.z + 1); scene.add(sign);
+  const sign = textSprite('LIFT ↑', 1, { color: '#cfe8ff' }); sign.position.set(LIFT.x, 16, LIFT.z + 1); scene.add(sign);
   interactables.push({
     x: LIFT.x, z: LIFT.z, layer: 'ground', r: 2.6, enabled: () => true,
     label: () => (state.found >= 3 ? '[E] ride up into the cloud' : `[E] lift locked · ${state.found}/3 memories`),
@@ -563,7 +563,7 @@ function buildSky() {
   // terminal
   const term = solidEdges(new THREE.BoxGeometry(1.4, 1.5, 0.6), C.magenta, 0.9); term.position.set(SKY.x, y + 0.75, SKY.z - 13); scene.add(term);
   const scr = glow(C.magenta, 2.2, 0.7); scr.position.set(SKY.x, y + 1.3, SKY.z - 12.6); scene.add(scr);
-  const tlab = textSprite(['ASK · 問え'], 0.8, { color: '#ff3d7f' }); tlab.position.set(SKY.x, y + 2.6, SKY.z - 13); scene.add(tlab);
+  const tlab = textSprite(['ASK'], 0.8, { color: '#ff3d7f' }); tlab.position.set(SKY.x, y + 2.6, SKY.z - 13); scene.add(tlab);
   animated.push((dt, t) => { scr.material.opacity = 0.5 + 0.3 * Math.sin(t * 4); });
   addBox(SKY.x, SKY.z - 13, 1.6, 0.8, 'sky');
   interactables.push({ x: SKY.x, z: SKY.z - 13, layer: 'sky', r: 2.6, enabled: () => true, label: () => '[E] ask the machine', act: openOracle });
@@ -1164,7 +1164,7 @@ function startRide(dir) {
   state.mode = 'ride'; player.layer = 'ride'; ring.state = 'held';
   player.pos.set(LIFT.x, player.pos.y, LIFT.z);
   ride = { dir, t: 0, dur: 4.6, from: dir === 'up' ? 12 : SKY.y, to: dir === 'up' ? SKY.y : 12 };
-  sfx.lift(dir === 'up'); toast(dir === 'up' ? 'ascending · 上へ' : 'descending · 下へ', 2);
+  sfx.lift(dir === 'up'); toast(dir === 'up' ? 'ascending ↑' : 'descending ↓', 2);
 }
 function updateRide(dt) {
   ride.t += dt; const u = clamp(ride.t / ride.dur, 0, 1);

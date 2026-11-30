@@ -7,7 +7,7 @@ A small, dark, rain-soaked city stacked in tiers above an abyss. Each tier is a 
 on top of the last one. At the top a lift pierces the cloud deck, and above it is the literal *head in the cloud*:
 a terminal where visitors ask the machine to build something and it gets built in front of them.
 
-Influences, held at arm's length: Blade Runner (rain, neon, kanji signage, spinners crossing the canyon),
+Influences, held at arm's length: Blade Runner (rain, neon, spinners crossing the canyon),
 Ghost in the Shell (the giant wireframe head, the idea of a mind in the network), and the disc duel from
 Tron: Legacy (the thrown ring that ricochets and always comes back, and the sparring opponent). No light
 cycles, no blue-grid-on-black cliché, no names.
@@ -15,10 +15,10 @@ cycles, no blue-grid-on-black cliché, no names.
 ## Map (north is up the screen)
 | Tier | Name | Career | Interaction |
 |---|---|---|---|
-| 01 · y=0 | Trailhead 足跡 | Strava infra | GPS routes with runners; **sparring ring** with the Echo (optional duel, drops a bonus memory) |
-| 02 · y=6 | Autonomy Yard 自律 | Uber self-driving | wireframe cars loop the yard emitting lidar rings, and they bump you if you wander into traffic |
-| 03 · y=12 | The Fork 分岐 | Eppo → Datadog | an A/B "experiment tree"; 8 feature flags you toggle by hitting them with the ring (all on = rolled out to 100%) |
-| ∞ · y=70 | Head in the Cloud 雲の上 | imagination | the head, the colophon plaque, the **ask terminal** (prompt → procedural construct, saved per visitor) |
+| 01 · y=0 | Trailhead | Strava infra | GPS routes with runners; **sparring ring** with the Echo (optional duel, drops a bonus memory) |
+| 02 · y=6 | Autonomy Yard | Uber self-driving | wireframe cars loop the yard emitting lidar rings, and they bump you if you wander into traffic |
+| 03 · y=12 | The Fork | Eppo → Datadog | an A/B "experiment tree"; 8 feature flags you toggle by hitting them with the ring (all on = rolled out to 100%) |
+| ∞ · y=70 | Head in the Cloud | imagination | the head, the colophon plaque, the **ask terminal** (prompt → procedural construct, saved per visitor) |
 
 Recovering 3 career memories (hit or touch the shards, which have tall light beams visible from afar) unlocks the lift.
 
@@ -69,3 +69,7 @@ Still open:
   that returns a JSON "construct spec" composed from the same parts.
 - Integrate with `/`: serve the text homepage as the HTML (for SEO and no-JS visitors) and mount the world over it,
   with Esc hiding the canvas instead of navigating away. Remember the visitor's choice.
+
+### v2.1
+- Removed all Japanese text: it read as borrowed exoticism. The signage is now the city's own vernacular, drawn from
+  Leo's world: `200 OK`, `P99`, `ON CALL`, `RETRY`, `KM 42`, `NIGHT SHIFT`, `UPTIME`. Short words hang vertically like hotel signs.
