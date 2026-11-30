@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Head in the Cloud</title>
-<meta name="description" content="A small, dark, explorable city built by asking a machine. Escape to text mode anytime.">
+<meta name="description" content="Leo Romanovsky’s résumé as an explorable 3D city. A text version is one click away.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,12 +12,12 @@
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <style>
   :root {
-    --bg: #05070c;
-    --ink: #cfe8ff;
-    --ink-2: #7f9bb3;
-    --cyan: #3ff0ff;
-    --amber: #ffa63d;
-    --magenta: #ff3d7f;
+    --bg: #07090d;
+    --ink: #e8e4dc;
+    --ink-2: #9a958c;
+    --cyan: #ffb36b;
+    --amber: #ffb36b;
+    --magenta: #ff2f6d;
     --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
     color-scheme: dark;
   }
@@ -25,7 +25,7 @@
   html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font-family: var(--mono); overflow: hidden; }
   canvas#world { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
   a { color: var(--cyan); }
-  button { font: inherit; color: inherit; background: none; border: 1px solid rgba(63,240,255,.35); padding: .45em .8em; cursor: pointer; }
+  button { font: inherit; color: inherit; background: none; border: 1px solid rgba(255,179,107,.35); padding: .45em .8em; cursor: pointer; }
   button:hover, button:focus-visible { border-color: var(--cyan); color: var(--cyan); outline: none; }
 
   /* scanlines + vignette over everything */
@@ -38,21 +38,21 @@
   #splash { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 16px;
     background: radial-gradient(ellipse at 50% 60%, rgba(20,40,60,.55), rgba(5,7,12,.96) 70%); text-align: center; }
   #splash h1 { font-weight: 500; letter-spacing: .32em; font-size: clamp(1.4rem, 5vw, 2.6rem); margin: 0 0 .3em; color: var(--ink);
-    text-shadow: 0 0 18px rgba(63,240,255,.55); }
+    text-shadow: 0 0 18px rgba(255,179,107,.55); }
   #splash .jp { color: var(--magenta); letter-spacing: .3em; font-size: .8rem; opacity: .8; }
   #splash p { color: var(--ink-2); max-width: 34rem; margin: 1.2em auto; line-height: 1.6; font-size: .9rem; }
   #splash .enter { font-size: 1rem; letter-spacing: .25em; padding: .9em 2em; margin-top: .6em; border-color: var(--cyan); color: var(--cyan);
-    box-shadow: 0 0 24px rgba(63,240,255,.18) inset, 0 0 24px rgba(63,240,255,.12); animation: breathe 3s ease-in-out infinite; }
+    box-shadow: 0 0 24px rgba(255,179,107,.18) inset, 0 0 24px rgba(255,179,107,.12); animation: breathe 3s ease-in-out infinite; }
   #splash .text-link { display: inline-block; margin-top: 1.6em; color: var(--ink-2); font-size: .85rem; }
   #splash .keys { margin-top: 2em; font-size: .75rem; color: var(--ink-2); opacity: .8; line-height: 1.9; }
   kbd { border: 1px solid rgba(207,232,255,.3); padding: 0 .35em; border-radius: 3px; font-family: inherit; }
-  @keyframes breathe { 50% { box-shadow: 0 0 36px rgba(63,240,255,.3) inset, 0 0 40px rgba(63,240,255,.25); } }
+  @keyframes breathe { 50% { box-shadow: 0 0 36px rgba(255,179,107,.3) inset, 0 0 40px rgba(255,179,107,.25); } }
 
   /* ---------- HUD ---------- */
   #hud { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
   #hud > * { position: absolute; }
   #loc { left: 16px; top: 16px; transition: opacity .8s; }
-  #loc .name { font-size: clamp(.95rem, 2.4vw, 1.25rem); letter-spacing: .28em; color: var(--ink); text-shadow: 0 0 12px rgba(63,240,255,.5); }
+  #loc .name { font-size: clamp(.95rem, 2.4vw, 1.25rem); letter-spacing: .28em; color: var(--ink); text-shadow: 0 0 12px rgba(255,179,107,.5); }
   #loc { max-width: calc(100vw - 250px); }
   #loc .lvl { font-size: .7rem; color: var(--ink-2); margin-top: .5em; letter-spacing: .15em; opacity: .7; }
   #loc .lvl b { color: var(--cyan); font-weight: 500; opacity: 1; }
@@ -60,6 +60,8 @@
   #tr { right: 16px; top: 16px; display: flex; gap: 8px; pointer-events: auto; }
   #tr a, #tr button { font-size: .72rem; letter-spacing: .1em; text-decoration: none; border: 1px solid rgba(207,232,255,.25); padding: .45em .7em; color: var(--ink-2); background: rgba(5,7,12,.5); }
   #tr a:hover, #tr a:focus-visible { color: var(--amber); border-color: var(--amber); outline: none; }
+  #mem .l { white-space: pre-line; }
+  canvas#world.glitch { transform: translateX(3px); filter: hue-rotate(60deg) saturate(1.6); }
   #mem { left: 16px; bottom: 16px; font-size: .75rem; letter-spacing: .12em; color: var(--ink-2); }
   #mem .d { color: var(--cyan); letter-spacing: .3em; font-size: .95rem; }
   #hint { right: 16px; bottom: 16px; font-size: .7rem; color: var(--ink-2); opacity: .7; text-align: right; line-height: 1.7; }
@@ -74,8 +76,8 @@
 
   /* ---------- memory panel ---------- */
   #panel, #oracle { position: fixed; z-index: 15; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(34rem, calc(100vw - 32px));
-    background: rgba(6,10,16,.9); border: 1px solid rgba(63,240,255,.45); padding: 1.4rem 1.5rem 1.1rem; display: none;
-    box-shadow: 0 0 40px rgba(63,240,255,.12), 0 0 0 1px rgba(0,0,0,.6) inset; backdrop-filter: blur(3px); }
+    background: rgba(6,10,16,.9); border: 1px solid rgba(255,179,107,.45); padding: 1.4rem 1.5rem 1.1rem; display: none;
+    box-shadow: 0 0 40px rgba(255,179,107,.12), 0 0 0 1px rgba(0,0,0,.6) inset; backdrop-filter: blur(3px); }
   #panel.on, #oracle.on { display: block; animation: open .25s ease-out; }
   @keyframes open { from { clip-path: inset(50% 0 50% 0); } to { clip-path: inset(0 0 0 0); } }
   #panel .k { font-size: .7rem; letter-spacing: .2em; color: var(--magenta); text-transform: uppercase; }
@@ -88,7 +90,7 @@
   #panel .x button, #oracle .x button { font-size: .7rem; padding: .3em .6em; }
   #oracle label { display: block; font-size: .72rem; letter-spacing: .2em; color: var(--magenta); text-transform: uppercase; margin-bottom: .8em; }
   #oracle .row { display: flex; gap: 8px; }
-  #oracle input { flex: 1; min-width: 0; font: inherit; font-size: .95rem; color: var(--ink); background: rgba(0,0,0,.4); border: 1px solid rgba(63,240,255,.35); padding: .6em .7em; outline: none; }
+  #oracle input { flex: 1; min-width: 0; font: inherit; font-size: .95rem; color: var(--ink); background: rgba(0,0,0,.4); border: 1px solid rgba(255,179,107,.35); padding: .6em .7em; outline: none; }
   #oracle input:focus { border-color: var(--cyan); }
   #oracle .ideas { margin-top: .8em; font-size: .72rem; color: var(--ink-2); line-height: 1.8; }
   #oracle .ideas button { font-size: .7rem; padding: .15em .5em; margin: 0 .3em .3em 0; border-color: rgba(207,232,255,.2); }
@@ -129,11 +131,11 @@
   <div>
     <div class="jp">01 ▸ 02 ▸ 03 ▸ ∞</div>
     <h1>HEAD IN THE CLOUD</h1>
-    <p>A small city, built entirely by asking a machine for it. Somewhere in the rain are the memories of how my career built itself, one level on top of the last.</p>
+    <p>An explorable résumé. Each level of this city is one stage of my career: Strava, Uber, then Eppo and Datadog. Recover all three memories to reach the roof.</p>
     <button class="enter" id="enter" disabled>loading…</button><br>
-    <a class="text-link" href="/" id="splash-text">or escape to text mode →</a>
+    <a class="text-link" href="/" id="splash-text">or read the text version →</a>
     <div class="keys" id="keys">
-      <kbd>WASD</kbd> move · <kbd>click</kbd> throw the ring · <kbd>space</kbd> dash · <kbd>E</kbd> interact · <kbd>M</kbd> sound · <kbd>esc</kbd> text mode
+      <kbd>WASD</kbd> move · <kbd>space</kbd> throw your tracer · <kbd>shift</kbd> dash · <kbd>E</kbd> interact · <kbd>M</kbd> sound · <kbd>esc</kbd> text mode
     </div>
   </div>
 </div>
@@ -144,11 +146,10 @@
     <button id="mute" type="button" aria-label="Toggle sound">♪ on</button>
     <a id="jack" href="/">[esc] text mode</a>
   </div>
-  <div id="integrity"></div>
   <div id="toast"></div>
   <div id="act"></div>
   <div id="mem"><span class="d"></span><br><span class="l">memories</span></div>
-  <div id="hint">WASD move · click throw · space dash · E interact</div>
+  <div id="hint">WASD move · space throw · shift dash · E interact</div>
 </div>
 <div id="flash"></div>
 
@@ -162,12 +163,12 @@
 
 <div id="oracle" role="dialog" aria-modal="true" aria-labelledby="oracle-l">
   <form>
-    <label id="oracle-l" for="oracle-in">ask the machine to build something</label>
-    <div class="row"><input id="oracle-in" autocomplete="off" maxlength="80" placeholder="a lighthouse for lost packets"><button type="submit">build</button></div>
+    <label id="oracle-l" for="oracle-in">describe something to build</label>
+    <div class="row"><input id="oracle-in" autocomplete="off" maxlength="80" placeholder="a lighthouse with a beacon"><button type="submit">build</button></div>
     <div class="ideas">try:
       <button type="button">a whale made of query plans</button>
       <button type="button">a garden that grows from logs</button>
-      <button type="button">the moon, but it's a load balancer</button>
+      <button type="button">a moon orbiting a load balancer</button>
     </div>
   </form>
   <div class="x"><button type="button" data-close>close [esc]</button></div>
@@ -181,6 +182,7 @@
 <div id="jackout"><div class="line"></div></div>
 
 <noscript><style>#splash .enter,#keys{display:none}</style></noscript>
+<script type="importmap">{ "imports": { "three": "/assets/js/vendor/three.module.min.js" } }</script>
 <script type="module" src="world.js"></script>
 </body>
 </html>

@@ -73,3 +73,16 @@ Still open:
 ### v2.1
 - Removed all Japanese text: it read as borrowed exoticism. The signage is now the city's own vernacular, drawn from
   Leo's world: `200 OK`, `P99`, `ON CALL`, `RETRY`, `KM 42`, `NIGHT SHIFT`, `UPTIME`. Short words hang vertically like hotel signs.
+
+### v3: cyberpunk restyle, bug hunt, keyboard-only, copy pass
+- **Look.** The Tron vocabulary is gone (glowing edge outlines, floor grid, light walls). Buildings are solid lit concrete
+  with rooftop clutter and blinking antennas. Streets are wet asphalt with puddle gloss and light streaks.
+  Video ads light the street, sodium lamps hang light cones in the rain, there's low smog, steam and bloom.
+  Memories are projector holograms marked by searchlights sweeping the clouds. The head is a dark stone sculpture lit from below.
+- **No fighting.** The duel is replaced by **the anomaly**: a long-tail bug that flickers into view now and then.
+  Lamps stutter and static rises near it. Tag it with your tracer while it's visible; three repros as it moves up the levels.
+- **Keyboard only.** Space throws (aimed where you face, with a soft lock onto the nearest target ahead), Shift dashes,
+  E interacts, Esc twice leaves. Mouse and touch still work but aren't needed.
+- **Copy.** A copywriter pass stripped the sentimental lines. Memories state facts plainly, and the terminal says it
+  "matched" keywords rather than claiming to understand.
+- Still needed from Leo: years and one concrete thing built at each company, his role at Uber in one line, one real long-tail bug story.
