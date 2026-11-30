@@ -96,6 +96,10 @@
   #panel .b .list li:first-child { border-top: 0; padding-top: 0; }
   #panel .b .list p { margin: .3em 0 0; color: var(--ink-2); }
   #panel .b .meta { display: block; font-size: .72rem; color: var(--ink-2); margin-top: .15em; }
+  #panel .b .talk-title { font-size: 1rem; }
+  #panel .b .facts { list-style: none; padding: 0; margin: .4em 0 1em; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  #panel .b .facts li { border: 1px solid rgba(255,211,106,.25); padding: .55em .6em; font-size: .72rem; color: var(--ink-2); line-height: 1.35; }
+  #panel .b .facts b { display: block; font-size: 1.35rem; font-weight: 500; color: #ffd36a; margin-bottom: .15em; }
   #panel .b .links { list-style: none; padding: 0; display: flex; gap: 1em; flex-wrap: wrap; }
   #panel .b a:focus-visible { outline: 1px solid var(--amber); outline-offset: 2px; }
   #panel .b a { color: var(--amber); }
@@ -146,11 +150,11 @@
   <div>
     <div class="jp">01 ▸ 02 ▸ 03 ▸ ∞</div>
     <h1>HEAD IN THE CLOUD</h1>
-    <p>An explorable résumé. Each storefront on this street is a section of the site: work, writing, reading, projects and about. The lift at the end goes to the roof.</p>
+    <p>An explorable résumé. Each storefront on this street is a section of the site: work, talks, writing, reading, projects and about. The lift at the end goes to the roof.</p>
     <button class="enter" id="enter" disabled>loading…</button><br>
     <a class="text-link" href="/" id="splash-text">or read the text version →</a>
     <div class="keys" id="keys">
-      <kbd>W</kbd><kbd>S</kbd> walk · <kbd>A</kbd><kbd>D</kbd> turn · <kbd>1</kbd>–<kbd>6</kbd> jump to a place · <kbd>E</kbd> enter · <kbd>space</kbd> throw · <kbd>shift</kbd> dash · <kbd>M</kbd> sound · <kbd>esc</kbd> text mode
+      <kbd>W</kbd><kbd>S</kbd> walk · <kbd>A</kbd><kbd>D</kbd> turn · <kbd>1</kbd>–<kbd>7</kbd> jump to a place · <kbd>E</kbd> enter · <kbd>space</kbd> throw · <kbd>shift</kbd> dash · <kbd>M</kbd> sound · <kbd>esc</kbd> text mode
     </div>
   </div>
 </div>
@@ -166,11 +170,12 @@
   <div id="mem"><span class="d"></span><br><span class="l">memories</span></div>
   <nav id="legend" aria-label="Jump to a place">
     <button type="button" data-go="work"><b>1</b>work</button>
-    <button type="button" data-go="writing"><b>2</b>writing</button>
-    <button type="button" data-go="reading"><b>3</b>reading</button>
-    <button type="button" data-go="projects"><b>4</b>projects</button>
-    <button type="button" data-go="about"><b>5</b>about</button>
-    <button type="button" data-go="roof"><b>6</b>roof</button>
+    <button type="button" data-go="talks"><b>2</b>talks</button>
+    <button type="button" data-go="writing"><b>3</b>writing</button>
+    <button type="button" data-go="reading"><b>4</b>reading</button>
+    <button type="button" data-go="projects"><b>5</b>projects</button>
+    <button type="button" data-go="about"><b>6</b>about</button>
+    <button type="button" data-go="roof"><b>7</b>roof</button>
     <div class="keys">W/S walk · A/D turn · E enter · space throw</div>
   </nav>
 </div>

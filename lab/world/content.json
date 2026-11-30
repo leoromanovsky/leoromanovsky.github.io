@@ -7,5 +7,6 @@ permalink: /lab/world/content.json
     { "title": {{ p.title | jsonify }}, "url": {{ p.url | relative_url | jsonify }}, "date": {{ p.date | date: "%b %-d, %Y" | jsonify }}, "excerpt": {{ p.excerpt | strip_html | strip_newlines | truncate: 160 | jsonify }} }{% unless forloop.last %},{% endunless %}{% endfor %}
   ],
   "projects": {{ site.data.projects | jsonify }},
-  "reading": {{ site.data.reading | jsonify }}
+  "reading": {{ site.data.reading | jsonify }},
+  "talks": {{ site.data.talks | jsonify }}
 }

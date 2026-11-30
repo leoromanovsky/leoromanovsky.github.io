@@ -1,0 +1,13 @@
+# Talks, newest first. Shown on /about/ and in the TALKS storefront of the 3D homepage (/lab/world/).
+# Fields: title, event, date, url (recording or talk page), slides (optional), summary, results (optional), approach (optional)
+- title: Developing and supporting 12 SDKs with a team of 3
+  event: LeadDev New York 2025
+  date: 2025
+  url: https://leaddev.com/software-quality/developing-and-supporting-12-sdks-with-a-team-of-3
+  slides: https://leaddev.com/wp-content/uploads/2025/10/LeadDev-2025-NYC-Leo-Romanovsky.pdf
+  summary: How Eppo by Datadog runs a dozen production SDKs with a team of three by treating them as one platform instead of twelve separate codebases.
+  results:
+    - ["75%", "duplicate code eliminated"]
+    - ["8×", "faster SDK releases"]
+    - ["0", "cross-language drift"]
+  approach: A shared Rust evaluation core with generated bindings, one backend-driven flag configuration that every SDK reads, a cross-language validation suite every SDK must pass, and AI drafting the repetitive code while engineers review it.

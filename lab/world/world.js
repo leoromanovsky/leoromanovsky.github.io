@@ -223,7 +223,8 @@ const ADS = [
   { a: '#ff2f6d', b: '#2a0620', top: 'ON CALL', sub: '24/7' },
   { a: '#2fd6d0', b: '#04202a', top: 'RUN', sub: 'log every mile' },
   { a: '#ffa040', b: '#2a1004', top: '200 OK', sub: 'all systems' },
-  { a: '#c8d2ff', b: '#0e1230', top: 'SHIP IT', sub: 'behind a flag' },
+  { a: '#c8d2ff', b: '#0e1230', top: '12 SDKs', sub: 'team of 3' },
+  { a: '#ffd36a', b: '#2a1e04', top: '8×', sub: 'faster releases' },
   { a: '#b070ff', b: '#16062a', top: 'P99', sub: 'under 40ms' },
 ];
 const channels = ADS.map((ad) => { const c = document.createElement('canvas'); c.width = 160; c.height = 240; const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; return { ad, c, tex }; });
@@ -305,7 +306,8 @@ function streetLamp(x, y, z, side) {
 
 // ---------------------------------------------------------------- storefronts: each one is a section of the site
 const PLACES = [
-  { key: 'work', name: 'WORK', sub: 'Eppo · Datadog · Uber · Strava', side: -1, z: 28, color: '#ffb36b', hex: 0xffb36b },
+  { key: 'work', name: 'WORK', sub: 'Datadog · Eppo · Uber · Strava', side: -1, z: 28, color: '#ffb36b', hex: 0xffb36b },
+  { key: 'talks', name: 'TALKS', sub: 'LeadDev New York 2025', side: 1, z: -37, color: '#ffd36a', hex: 0xffd36a },
   { key: 'writing', name: 'WRITING', sub: 'posts from the blog', side: 1, z: 15, color: '#2fd6d0', hex: 0x2fd6d0 },
   { key: 'reading', name: 'READING', sub: 'what I’m reading', side: -1, z: 0, color: '#ff8a3d', hex: 0xff8a3d },
   { key: 'projects', name: 'PROJECTS', sub: 'things I’ve built', side: 1, z: -16, color: '#b070ff', hex: 0xb070ff },
@@ -327,10 +329,18 @@ function interiorTex(kind, color) {
     } else if (kind === 'projects') {
       g.strokeStyle = color; g.globalAlpha = 0.5; for (let x = 10; x < 310; x += 12) for (let y = 14; y < 70; y += 12) { g.beginPath(); g.arc(x, y, 1.2, 0, 7); g.stroke(); } g.globalAlpha = 1;
       g.fillStyle = '#1a1a1e'; g.fillRect(20, 82, 280, 10); g.fillStyle = color; g.fillRect(40, 70, 60, 12); g.fillRect(180, 64, 90, 18);
+    } else if (kind === 'talks') {
+      g.fillStyle = '#1a1206'; g.fillRect(10, 10, 300, 108);
+      for (let x = 14; x < 310; x += 10) { g.fillStyle = (x / 10) % 2 ? '#ffd36a' : '#a8802a'; g.beginPath(); g.arc(x, 14, 2.2, 0, 7); g.arc(x, 114, 2.2, 0, 7); g.fill(); }
+      g.fillStyle = '#ffd36a'; g.textAlign = 'center';
+      g.font = '500 12px "IBM Plex Mono", monospace'; g.fillText('NOW SHOWING · LEADDEV NYC 2025', 160, 38);
+      g.font = '600 22px "IBM Plex Mono", monospace'; g.fillText('12 SDKs, TEAM OF 3', 160, 70);
+      g.font = '400 12px "IBM Plex Mono", monospace'; g.fillText('75% less duplicate code · 8× faster releases', 160, 96);
+      g.textAlign = 'left';
     } else if (kind === 'work') {
       g.fillStyle = '#e8e4dc'; g.font = '600 15px "IBM Plex Mono", monospace'; g.fillText('DIRECTORY', 20, 26);
       g.font = '400 13px "IBM Plex Mono", monospace';
-      ['03  EPPO → DATADOG', '02  UBER · SELF-DRIVING', '01  STRAVA · INFRA'].forEach((l, i) => g.fillText(l, 20, 52 + i * 22));
+      ['03  DATADOG · EPPO', '02  UBER · SELF-DRIVING', '01  STRAVA · INFRA'].forEach((l, i) => g.fillText(l, 20, 52 + i * 22));
       g.fillStyle = color; g.fillRect(20, 34, 140, 1);
     } else {
       g.fillStyle = color; g.globalAlpha = 0.5; g.beginPath(); g.arc(250, 64, 34, 0, 7); g.fill(); g.globalAlpha = 1;
@@ -359,7 +369,7 @@ function storefront(P, d) {
   const pool = new THREE.Mesh(new THREE.PlaneGeometry(6, d * 0.9), new THREE.MeshBasicMaterial({ map: glowTex, color: hot(P.hex, 1), transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false }));
   pool.rotation.x = -Math.PI / 2; pool.position.set(face - side * 2.5, 0.03, P.z); scene.add(pool);
   streak(face - side * 1.5, 0, P.z, P.hex, 2.4, 10, 0.25);
-  if (shopLights < 5) { shopLights++; const pl = new THREE.PointLight(P.hex, 16, 14, 1.6); pl.position.set(face - side * 2.6, 3.4, P.z); scene.add(pl); }
+  if (shopLights < 6) { shopLights++; const pl = new THREE.PointLight(P.hex, 16, 14, 1.6); pl.position.set(face - side * 2.6, 3.4, P.z); scene.add(pl); }
   const door = glow(P.hex, 2.2, 0.5, 1.6); door.position.set(face - side * 0.3, 1.4, P.z + d * 0.3); scene.add(door);
   P.x = face - side * 2.2; P.door = new THREE.Vector3(face - side * 3.5, 0, P.z); P.facing = side > 0 ? Math.PI / 2 : -Math.PI / 2;
   animated.push((dt, t) => { if (Math.random() < 0.004) { sign.material.color.setScalar(0.4); setTimeout(() => sign.material.color.setScalar(3), 70); } });
@@ -617,6 +627,14 @@ let CONTENT = {
   posts: [],
   projects: [{ name: 'leoromanovsky.com', year: 2026, status: 'Live', summary: 'This site. Jekyll 4 on Ruby 4, deployed with GitHub Actions, with a hand-rolled theme and generated topographic contours.', url: 'https://github.com/leoromanovsky/leoromanovsky.github.io' }],
   reading: [],
+  talks: [{
+    title: 'Developing and supporting 12 SDKs with a team of 3', event: 'LeadDev New York 2025',
+    url: 'https://leaddev.com/software-quality/developing-and-supporting-12-sdks-with-a-team-of-3',
+    slides: 'https://leaddev.com/wp-content/uploads/2025/10/LeadDev-2025-NYC-Leo-Romanovsky.pdf',
+    summary: 'How Eppo by Datadog runs a dozen production SDKs with a team of three by treating them as one platform instead of twelve separate codebases.',
+    results: [['75%', 'duplicate code eliminated'], ['8×', 'faster SDK releases'], ['0', 'cross-language drift']],
+    approach: 'A shared Rust evaluation core with generated bindings, one backend-driven flag configuration that every SDK reads, a cross-language validation suite every SDK must pass, and AI drafting the repetitive code while engineers review it.',
+  }],
 };
 fetch('content.json').then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && typeof j === 'object') CONTENT = { ...CONTENT, ...j }; }).catch(() => {});
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -624,10 +642,19 @@ const abs = (u) => { try { return new URL(u, SITE).href; } catch (e) { return '#
 function placePanel(key) {
   if (key === 'work') return {
     k: 'work', h: 'Career',
-    b: `<h3>Eppo → Datadog</h3><p>I’m a founding software engineer at Eppo, an experimentation and feature-flagging platform. Teams use it to ship changes behind flags and measure their impact with experiments. Datadog acquired Eppo in 2025.</p>
+    b: `<h3>Datadog · Eppo</h3><p>I’m a staff engineer at Datadog. I was a founding software engineer at Eppo, an experimentation and feature-flagging platform that Datadog acquired in 2025. Teams use it to ship changes behind flags and measure their impact with experiments. Our team of three supports 12 production SDKs; I spoke about how at LeadDev New York 2025 (press <b>2</b>).</p>
 <h3>Uber · self-driving</h3><p>I worked on Uber’s self-driving car program. Uber’s engineering blog covers how the program’s machine-learning models were versioned and managed through their life cycle: <a href="https://www.uber.com/blog/machine-learning-model-life-cycle-version-control/" target="_blank" rel="noopener">read the post</a>.</p>
 <h3>Strava · infrastructure</h3><p>I was an early engineer on Strava’s infrastructure team. Athletes upload runs, rides and swims from around the world; our team ran the systems that store that data and serve it back.</p>`,
   };
+  if (key === 'talks') {
+    const ts = CONTENT.talks || [];
+    return {
+      k: 'talks', h: 'Talks',
+      b: ts.map((t) => `<h3>${esc(t.event)}</h3><p class="talk-title"><a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.title)}</a></p><p>${esc(t.summary)}</p>${
+        (t.results || []).length ? `<ul class="facts">${t.results.map(([n, l]) => `<li><b>${esc(n)}</b>${esc(l)}</li>`).join('')}</ul>` : ''}${
+        t.approach ? `<p>${esc(t.approach)}</p>` : ''}<p><a href="${esc(t.url)}" target="_blank" rel="noopener">Watch the talk</a>${t.slides ? ` · <a href="${esc(t.slides)}" target="_blank" rel="noopener">Slides (PDF)</a>` : ''}</p>`).join(''),
+    };
+  }
   if (key === 'writing') {
     const p = CONTENT.posts || [];
     const list = p.length
@@ -652,7 +679,7 @@ function placePanel(key) {
   return {
     k: 'about', h: 'Leo Romanovsky',
     b: `<p>I’m a software engineer who builds the systems underneath products: data platforms, infrastructure, and tools that help teams make better decisions.</p>
-<p>Founding engineer at Eppo, acquired by Datadog in 2025. Before that, Uber’s self-driving car program, and before that, Strava’s infrastructure team.</p>
+<p>Staff engineer at Datadog, which acquired Eppo, where I was a founding engineer. Before that, Uber’s self-driving car program, and before that, Strava’s infrastructure team.</p>
 <ul class="links"><li><a href="https://github.com/leoromanovsky" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://x.com/leoromanovsky" target="_blank" rel="noopener">X</a></li><li><a href="${esc(abs('feed.xml'))}">RSS</a></li><li><a href="${esc(abs('about/'))}">About page</a></li></ul>`,
   };
 }
@@ -778,7 +805,7 @@ function buildAtmosphere() {
 // ---------------------------------------------------------------- the anomaly: a long-tail bug
 // It lives somewhere in the city and only shows itself for a moment, now and then. Lamps stutter and static rises
 // as you get close. Tag it with your tracer while it's visible to reproduce it; three repros and it's caught.
-const BUG_SPOTS = [{ x: -11, z: 36, y: 0 }, { x: 11, z: 4, y: 0 }, { x: -10, z: -20, y: 0 }, { x: 10, z: 30, y: 0 }, { x: -11, z: -44, y: 0 }, { x: 9, z: -36, y: 0 }];
+const BUG_SPOTS = [{ x: -11, z: 36, y: 0 }, { x: 11, z: 4, y: 0 }, { x: -10, z: -20, y: 0 }, { x: 10, z: 30, y: 0 }, { x: -11, z: -44, y: 0 }, { x: 8, z: -28, y: 0 }];
 const bug = { stage: 0, spot: null, on: 0, next: 4, seen: false, caught: false, g: null, frags: [], tears: [], wx: 0, wz: 0 };
 function buildBug() {
   bug.spot = pick(BUG_SPOTS);
@@ -1268,7 +1295,7 @@ function screenToGround(cx, cy, h) {
 addEventListener('keydown', (e) => {
   if (state.mode === 'splash') { if (e.code === 'Enter' || e.code === 'Space') { e.preventDefault(); $('#enter').click(); } else if (e.code === 'Escape') location.href = TEXT_MODE_URL; return; }
   if (e.target.tagName === 'INPUT') { if (e.code === 'Escape') closePanel(); return; }
-  const digit = /^Digit([1-6])$/.exec(e.code) || /^Numpad([1-6])$/.exec(e.code);
+  const digit = /^Digit([1-7])$/.exec(e.code) || /^Numpad([1-7])$/.exec(e.code);
   if (digit) { travel(TRAVEL[+digit[1] - 1]); return; }
   if (e.code === 'Escape') {
     if (state.mode === 'panel' || state.mode === 'oracle') closePanel();
@@ -1376,7 +1403,7 @@ function updateEnv() {
   sfx.setAltitude(k);
 }
 function updateHUD() {
-  let name = 'THE STREET', sub = 'press 1–6 to jump to a place';
+  let name = 'THE STREET', sub = 'press 1–7 to jump to a place';
   if (player.layer === 'sky' || (state.mode === 'ride' && player.pos.y > 40)) { name = 'THE ROOF'; sub = 'type into the terminal to build a hologram'; }
   else {
     const near = PLACES.map((p) => ({ p, d: Math.hypot(player.pos.x - p.x, player.pos.z - p.z) })).sort((a, b) => a.d - b.d)[0];
@@ -1436,7 +1463,7 @@ async function boot() {
   enter.addEventListener('click', () => {
     sfx.init(); $('#splash').remove(); $('#hud').hidden = false; document.body.classList.add('playing'); state.mode = 'play'; clock.getDelta();
     if (TRAVEL.includes(at)) travel(at);
-    setTimeout(() => toast(isTouch ? 'tap to walk · places are listed below' : 'W/S walk · A/D turn · 1–6 jump to a place', 3.4), 1200);
+    setTimeout(() => toast(isTouch ? 'tap to walk · places are listed below' : 'W/S walk · A/D turn · 1–7 jump to a place', 3.4), 1200);
   }, { once: true });
 }
 boot();
